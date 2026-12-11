@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Rozha One", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Ashray palette: monsoon teal, lime-wash walls, marigold garlands */
+  --color-ink: #10302f;
+  --color-peacock: #1d5b5a;
+  --color-wash: #edf0e8;
+  --color-chalk: #f8faf5;
+  --color-line: #d2d9cc;
+  --color-muted: #566764;
+  --color-marigold: #f2a71b;
+  --color-marigold-deep: #b97800;
+  --color-hibiscus: #b8325a;
+  --color-danger: #a8261f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-wash font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .on-ink :focus-visible {
+    outline-color: var(--color-marigold);
+  }
+  ::selection {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-marigold text-ink hover:bg-[#ffb92e];
+  }
+  .btn-dark {
+    @apply bg-ink text-wash hover:bg-peacock;
+  }
+  .btn-outline {
+    @apply border border-ink/30 text-ink hover:border-ink hover:bg-ink/5;
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:bg-[#8c1f19];
+  }
+  .field {
+    @apply block w-full rounded-xl border border-line bg-chalk px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition-colors hover:border-ink/40 focus:border-ink focus:outline-none focus:ring-4 focus:ring-marigold/30;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+}
+
+/* The jaali: an overlapping-circle lattice used behind the hero and footer */
+.jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%23edf0e8' stroke-width='1'%3E%3Ccircle cx='28' cy='0' r='28'/%3E%3Ccircle cx='28' cy='56' r='28'/%3E%3Ccircle cx='0' cy='28' r='28'/%3E%3Ccircle cx='56' cy='28' r='28'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* One orchestrated moment: the hero arches rise into place on first load */
+@keyframes arch-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+.arch-rise {
+  animation: arch-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

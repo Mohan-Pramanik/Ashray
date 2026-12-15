@@ -23,17 +23,6 @@ Or run them separately: `cd backend && npm run dev` and `cd frontend && npm run 
 
 In development Vite proxies `/api` and `/Image` to the backend, so the login cookie is same-origin and no CORS setup is needed.
 
-## What changed from the EJS project
-
-| Before | Now |
-| --- | --- |
-| EJS views rendered by Express | React pages in `frontend/src/pages` |
-| Tailwind 3 + `output.css` build step | Tailwind 4 via `@tailwindcss/vite` (no config file, theme lives in `src/index.css`) |
-| Form posts + redirects | JSON API under `/api`, called through `frontend/src/api/client.js` |
-| Everything called "airbnb" | Ashray (app, UI, package names, copy) |
-| DB URL and session secret hard-coded in `app.js` | `backend/.env` |
-
-The models (`User`, `Home`), password hashing, validation rules, session store (`connect-mongodb-session`), and Multer uploads are the same as before.
 
 ### API
 
